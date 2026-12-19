@@ -65,7 +65,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
           tagName: ${{ github.ref_name }}
-          releaseName: "Sticky Memo ${{ github.ref_name }}"
+          releaseName: "Husen Memo ${{ github.ref_name }}"
           releaseBody: "Automated build for ${{ github.ref_name }} (Windows & Linux)."
           releaseDraft: false
           prerelease: false

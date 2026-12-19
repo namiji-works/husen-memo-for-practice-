@@ -13,10 +13,39 @@
       <header class="app-header">
         <h1>付箋メモ</h1>
         <div class="file-actions">
-          <button type="button" id="export-btn">JSON に保存</button>
-          <button type="button" id="import-btn">JSON から読込</button>
+          <select id="export-format-select" class="export-format-select" aria-label="エクスポート形式">
+            <option value="json" selected>JSON (.json)</option>
+            <option value="md">Markdown (.md)</option>
+            <option value="txt">テキスト (.txt)</option>
+          </select>
+          <button type="button" id="export-btn">エクスポート</button>
+          <button type="button" id="import-btn">読込</button>
         </div>
       </header>
+      <div class="toolbar">
+        <input
+          type="search"
+          id="search-input"
+          class="search-input"
+          placeholder="メモを検索..."
+          aria-label="メモを検索"
+        />
+        <select id="font-family-select" class="font-select" aria-label="フォント">
+          <option value="sans">ゴシック系</option>
+          <option value="serif">明朝系</option>
+          <option value="mono">等幅系</option>
+        </select>
+        <select id="font-size-select" class="font-size-select" aria-label="文字サイズ">
+          <option value="sm">小</option>
+          <option value="md" selected>中</option>
+          <option value="lg">大</option>
+        </select>
+        <div class="format-buttons" role="group" aria-label="文字装飾">
+          <button type="button" id="fmt-bold" class="fmt-btn" title="太字"><b>B</b></button>
+          <button type="button" id="fmt-italic" class="fmt-btn" title="斜体"><i>I</i></button>
+          <button type="button" id="fmt-underline" class="fmt-btn" title="下線"><u>U</u></button>
+        </div>
+      </div>
 
       <form id="memo-form" class="memo-form">
         <textarea
@@ -24,6 +53,12 @@
           rows="3"
           placeholder="メモを入力（Ctrl + Enter でも追加できます）"
         ></textarea>
+
+        <div class="reminder-row">
+          <label for="memo-reminder-date">通知時刻（任意）:</label>
+          <input type="date" id="memo-reminder-date" aria-label="通知日" />
+          <input type="time" id="memo-reminder-time" aria-label="通知時刻" />
+        </div>
 
         <div class="form-actions">
           <div id="color-picker" class="color-picker" aria-label="付箋の色">
