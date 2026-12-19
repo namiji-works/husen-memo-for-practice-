@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>付箋メモ</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script type="module" src="/main.js" defer></script>
+  </head>
+
+  <body>
+    <main class="container">
+      <header class="app-header">
+        <h1>付箋メモ</h1>
+        <div class="file-actions">
+          <button type="button" id="export-btn">JSON に保存</button>
+          <button type="button" id="import-btn">JSON から読込</button>
+        </div>
+      </header>
+
+      <form id="memo-form" class="memo-form">
+        <textarea
+          id="memo-input"
+          rows="3"
+          placeholder="メモを入力（Ctrl + Enter でも追加できます）"
+        ></textarea>
+
+        <div class="form-actions">
+          <div id="color-picker" class="color-picker" aria-label="付箋の色">
+            <button
+              type="button"
+              class="color-swatch color-yellow is-selected"
+              data-color="yellow"
+              aria-label="黄色"
+              aria-pressed="true"
+            ></button>
+            <button
+              type="button"
+              class="color-swatch color-pink"
+              data-color="pink"
+              aria-label="ピンク"
+              aria-pressed="false"
+            ></button>
+            <button
+              type="button"
+              class="color-swatch color-blue"
+              data-color="blue"
+              aria-label="ブルー"
+              aria-pressed="false"
+            ></button>
+            <button
+              type="button"
+              class="color-swatch color-green"
+              data-color="green"
+              aria-label="グリーン"
+              aria-pressed="false"
+            ></button>
+          </div>
+          <button type="submit">追加</button>
+        </div>
+      </form>
+
+      <div id="memo-list" class="memo-list"></div>
+    </main>
+  </body>
+</html>
